@@ -1,0 +1,797 @@
+/***********************************
+
+Developer name: Ms Ruthugua Natalie Karimi
+Job position: Data Scientist, google
+Program name: my_sas_program.sas
+Description: to practise real-time sas coding
+Date first written: 18th June 2025
+Date last updated: 28th AUGUST 2025 
+Folder name: DAP_FT_JUN_2025_TP063509
+Library name: JUN25LIB (SAS permanent library or user-defined library)
+
+********************************************************/
+
+/* SAS Codes to display the Data dictionary(Meta Data) of JUN25LIB.TRAINING_DS */
+
+PROC SQL;
+DESCRIBE TABLE JUN25LIB.TRAINING_DS;
+RUN;
+
+PROC SQL;
+DESCRIBE TABLE JUN25LIB.TESTING_PREDICTIONS_TPO63509_DS;
+RUN;
+
+
+
+/* SAS Codes to display the Data dictionary(Meta Data) of JUN25LIB.TRAINING_DS */
+PROC CONTENTS DATA = JUN25LIB.TRAINING_DS;
+RUN;
+
+PROC CONTENTS DATA = JUN25LIB.TESTING_PREDICTIONS_TPO63509_DS;
+RUN;
+
+/********Univariate Analysis of the Categorical variable – gender:***************/
+TITLE 'Univariate Analysis of the Categorical variable: gender';
+PROC FREQ DATA = JUN25LIB.TRAINING_DS;
+TABLE gender;
+RUN;
+
+ODS GRAPHICS / RESET WIDTH = 3.0 IN HEIGHT = 4.0 IN IMAGEMAP;
+PROC SGPLOT DATA = JUN25LIB.TRAINING_DS;
+VBAR gender;
+TITLE 'Univariate Analysis of the Categorical variable: gender';
+RUN;
+
+/********Univariate Analysis of the Categorical variable – LOAN_LOCATION:***************/
+TITLE 'Univariate Analysis of the Categorical variable: LOAN_LOCATION';
+PROC FREQ DATA = JUN25LIB.TRAINING_DS;
+TABLE LOAN_LOCATION;
+RUN;
+
+ODS GRAPHICS / RESET WIDTH = 3.0 IN HEIGHT = 4.0 IN IMAGEMAP;
+PROC SGPLOT DATA = JUN25LIB.TRAINING_DS;
+VBAR LOAN_LOCATION;
+TITLE 'Univariate Analysis of the Categorical variable: gender';
+RUN;
+
+/********Univariate Analysis of the Categorical variable – QUALIFICATION:***************/
+TITLE 'Univariate Analysis of the Categorical variable: QUALIFICATION';
+PROC FREQ DATA = JUN25LIB.TRAINING_DS;
+TABLE QUALIFICATION;
+RUN;
+
+ODS GRAPHICS / RESET WIDTH = 3.0 IN HEIGHT = 4.0 IN IMAGEMAP;
+PROC SGPLOT DATA = JUN25LIB.TRAINING_DS;
+VBAR QUALIFICATION;
+TITLE 'Univariate Analysis of the Categorical variable: gender';
+RUN;
+
+/********Univariate Analysis of the Numeric or continuous   variable – CANDIDATE_INCOME:***************/
+TITLE 'Univariate analysis of the continuous/numeric variable: CANDIDATE_INCOME';
+PROC MEANS DATA=JUN25LIB.TRAINING_DS N NMISS MIN MAX MEAN MEDIAN STD;
+    VAR CANDIDATE_INCOME;
+RUN;
+
+PROC SGPLOT DATA=JUN25LIB.TRAINING_DS;
+    HISTOGRAM CANDIDATE_INCOME;
+    TITLE 'Univariate analysis of the continuous/numeric variable: CANDIDATE_INCOME';
+RUN;
+
+/********Univariate Analysis of the Numeric or continuous   variable – GUARANTEE_INCOME:***************/
+TITLE 'Univariate analysis of the continuous/numeric variable: GUARANTEE_INCOME';
+PROC MEANS DATA=JUN25LIB.TRAINING_DS N NMISS MIN MAX MEAN MEDIAN STD;
+    VAR GUARANTEE_INCOME;
+RUN;
+
+PROC SGPLOT DATA=JUN25LIB.TRAINING_DS;
+    HISTOGRAM GUARANTEE_INCOME;
+    TITLE 'Univariate analysis of the continuous/numeric variable: GUARANTEE_INCOME';
+RUN;
+
+
+/********Univariate Analysis of the Numeric or continuous   variable – LOAN_HISTORY:***************/
+TITLE 'Univariate analysis of the continuous/numeric variable: LOAN_HISTORY';
+PROC MEANS DATA=JUN25LIB.TRAINING_DS N NMISS MIN MAX MEAN MEDIAN STD;
+    VAR LOAN_HISTORY;
+RUN;
+
+PROC SGPLOT DATA=JUN25LIB.TRAINING_DS;
+    HISTOGRAM LOAN_HISTORY;
+    TITLE 'Univariate analysis of the continuous/numeric variable: LOAN_HISTORY';
+RUN;
+
+/********'Bivatiate analysis of the variables: – EMPLOYMENT vs LOAN_APPROVAL_STATUS:***************/
+TITLE1 'Bivatiate analysis of the variables: ';
+TITLE2 'Categorical variable-EMPLOYMENT  vs Categorical variable-LOAN_APPROVAL_STATUS ';
+
+PROC FREQ DATA = JUN25LIB.TRAINING_DS;
+TABLE EMPLOYMENT  * LOAN_APPROVAL_STATUS /
+PLOTS = FREQPLOT (TWOWAY = STACKED SCALE = GROUPPCT ) ;
+RUN;
+
+/********'Bivatiate analysis of the variables: LOAN_APPROVAL_STATUS vs MARITAL_STATUS:***************/
+TITLE1 'Bivatiate analysis of the variables: ';
+TITLE2 'Categorical variable- LOAN_APPROVAL_STATUS  vs Categorical variable- MARITAL_STATUS ';
+
+PROC FREQ DATA = JUN25LIB.TRAINING_DS;
+TABLE LOAN_APPROVAL_STATUS  * MARITAL_STATUS /
+PLOTS = FREQPLOT (TWOWAY = STACKED SCALE = GROUPPCT ) ;
+RUN;
+
+/********'Bivatiate analysis of the variables: GENDER  vs LOAN_LOCATION :***************/
+TITLE1 'Bivatiate analysis of the variables: ';
+TITLE2 'Categorical variable- GENDER   vs Categorical variable- LOAN_LOCATION  ';
+
+PROC FREQ DATA = JUN25LIB.TRAINING_DS;
+TABLE GENDER   * LOAN_LOCATION  /
+PLOTS = FREQPLOT (TWOWAY = STACKED SCALE = GROUPPCT ) ;
+RUN;
+
+/********'Bivatiate analysis of the variables: GENDER  vs LOAN_HISTORY :***************/
+TITLE1 'Bivatiate analysis of the variables: ';
+TITLE2 'Categorical variable- GENDER vs loan_amount continuous/ numerica variable- LOAN_HISTORY  ';
+
+PROC MEANS DATA = JUN25LIB.TRAINING_DS;
+
+CLASS gender; /* It is a Categorical variable*/;
+VAR loan_amount; /* It is a Numeric/Continuous variable */
+RUN;
+
+
+/********'Bivatiate analysis of the variables: QUALIFICATION vs CANDIDATE_INCOME   :***************/
+TITLE1 'Bivatiate analysis of the variables: ';
+TITLE2 'Categorical variable- QUALIFICATION vs CANDIDATE_INCOME continuous/ numerica variable- LOAN_HISTORY  ';
+
+PROC MEANS DATA = JUN25LIB.TRAINING_DS;
+
+CLASS QUALIFICATION; /* It is a Categorical variable*/;
+VAR CANDIDATE_INCOME  ; /* It is a Numeric/Continuous variable */
+RUN;
+
+/********'Bivatiate analysis of the variables: FAMILY_MEMBERS vs GUARANTEE_INCOME    :***************/
+TITLE1 'Bivatiate analysis of the variables: ';
+TITLE2 'Categorical variable- FAMILY_MEMBERS  vs GUARANTEE_INCOME continuous/ numerica variable- LOAN_HISTORY  ';
+
+PROC MEANS DATA = JUN25LIB.TRAINING_DS;
+
+CLASS FAMILY_MEMBERS ; /* It is a Categorical variable*/;
+VAR GUARANTEE_INCOME   ; /* It is a Numeric/Continuous variable */
+RUN;
+
+
+/*SAS MACRO BEGINS*/
+options mcompilenote= ALL;
+%MACRO UVACATE_VARI(ptitle,pds_name,pcate_vari_name);
+TITLE &ptitle;
+PROC FREQ DATA = &pds_name;
+	TABLE &pcate_vari_name;
+RUN;
+%MEND UVACATE_VARI;
+/*SAS MACRO ENDS*/
+
+/*CALL THE SAS MACRO*/
+%UVACATE_VARI ('Univariate Analysis of the Categorical variable – LOAN_LOCATION',
+JUN25LIB.TESTING_DS,
+LOAN_LOCATION);
+
+/*CALL THE SAS MACRO*/
+%UVACATE_VARI ('Univariate Analysis of the Categorical variable – gender',
+JUN25LIB.TESTING_DS,
+gender);
+
+/*CALL THE SAS MACRO*/
+%UVACATE_VARI ('Univariate Analysis of the Categorical variable – LOAN_APPROVAL_STATUS',
+JUN25LIB.TESTING_DS,
+FAMILY_MEMBERS);
+
+/*CALL THE SAS MACRO*/
+%UVACATE_VARI ('Univariate Analysis of the Categorical variable – MARITAL_STATUS',
+JUN25LIB.TESTING_DS,
+FAMILY_MEMBERS);
+
+
+/********Univariate Analysis of the Numeric or continuous variable – CANDIDATE_INCOME:***************/
+
+
+/* SAS MACRO START */
+ 
+OPTIONS MCOMPILENOTE=ALL;
+%MACRO UVA_CONTI_VARI(ptitle, pds_name,pcate_vari_name);
+TITLE &ptitle;
+PROC MEANS DATA = &pds_name N NMISS MIN MAX MEAN MEDIAN STD;
+VAR &pcate_vari_name;
+RUN;
+%MEND UVA_CONTI_VARI;
+ 
+/* SAS MACRO END*/
+
+/*CALL THE SAS MACRO*/
+%UVA_CONTI_VARI ('Univariate Analysis of the Numeric or continuous variable – LOAN_DURATION',
+JUN25LIB.TESTING_DS,
+LOAN_DURATION);
+
+/*CALL THE SAS MACRO*/
+%UVA_CONTI_VARI('Univariate Analysis of the Numeric or continuous variable – LOAN_AMOUNT',
+JUN25LIB.TESTING_DS,
+LOAN_AMOUNT);
+
+/*CALL THE SAS MACRO*/
+%UVA_CONTI_VARI('Univariate Analysis of the Numeric or continuous variable – GUARANTEE_INCOME',
+JUN25LIB.TESTING_DS,
+GUARANTEE_INCOME);
+
+/*CALL THE SAS MACRO*/
+%UVA_CONTI_VARI ('Univariate Analysis of the Numeric or continuous variable – CANDIDATE_INCOME',
+JUN25LIB.TESTING_DS,
+CANDIDATE_INCOME);
+
+/** SAS Macro begins here ***/ 
+OPTIONS MCOMPILENOTE=ALL;
+%MACRO BVA_CATE_CATE(ptitle1,ptitle2, pdsname, pcate_vari1, pcate_vari2);
+TITLE1 &ptitle1;
+TITLE2 &ptitle2;
+PROC FREQ DATA = &pdsname; 
+TABLE &pcate_vari1 * &pcate_vari2/
+PLOTS = FREQPLOT (TWOWAY = STACKED SCALE = GROUPPCT ) ;
+RUN;
+%MEND BVA_CATE_CATE;
+/** SAS Macro ends here */
+
+
+/*Call the SAS Macro BVA_CATE_CATE */
+%BVA_CATE_CATE('Bivarlate Analysis of the variables',
+'Categorical variable vs Categorical variable',
+JUN25LIB.TESTING_DS, 
+GENDER,
+FAMILY_MEMBERS);
+
+%BVA_CATE_CATE('Bivariate Analysis of the variables',
+'Categorical variable vs Categorical variable',
+JUN25LIB.TESTING_DS,
+QUALIFICATION, 
+EMPLOYMENT);
+
+%BVA_CATE_CATE( 'Bivariate Analysis of the variables',
+'Categorical variable vs Categorical variable',
+JUN25LIB.TESTING_DS,
+MARITAL_STATUS,
+LOAN_APPROVAL_STATUS);
+
+/*SAS Macro begins here */ 
+OPTIONS MCOMPILENOTE=ALL;
+%MACRO BVA_CATE_CONTI(ptitle1, ptitle2, pdsname, pcate_vari, pconti_vari);
+    TITLE1 &ptitle1;
+    TITLE2 &ptitle2;
+    PROC MEANS DATA=&pdsname;
+        CLASS &pcate_vari;   /* It is a Categorical variable */
+        VAR   &pconti_vari;  /* It is a Numeric/Continuous variable */
+    RUN;
+%MEND BVA_CATE_CONTI;
+/*SAS Macro ends here */
+
+
+%BVA_CATE_CONTI( 'Bivariate Analysis of Variables',
+'Categorical variable vs Continuous variable',
+JUN25LIB.TESTING_DS, 
+GENDER, 
+CANDIDATE_INCOME) ;
+
+%BVA_CATE_CONTI( 'Bivariate Analysis of Variables',
+'Categorical variable vs Continuous variable',
+JUN25LIB.TESTING_DS, 
+EMPLOYMENT, 
+LOAN_HISTORY) ;
+
+%BVA_CATE_CONTI( 'Bivariate Analysis of Variables',
+'Categorical variable vs Continuous variable',
+JUN25LIB.TESTING_DS, 
+LOAN_LOCATION, 
+LOAN_DURATION) ;
+
+TITLE1 'STEP 1: List the details of the loan applicants';
+TITLE2 'who submitted their loan applications without gender data';
+FOOTNOTE '----End----';
+
+PROC SQL;
+    SELECT *
+    FROM JUN25LIB.TRAINING_DS t
+    WHERE ( t.gender IS MISSING ) 
+       OR ( t.gender eq '' );
+QUIT;
+
+TITLE1 'STEP 1.1: List the details of the loan applicants';
+TITLE2 'who submitted their loan applications without employment data';
+FOOTNOTE '----End----';
+
+PROC SQL;
+    SELECT *
+    FROM JUN25LIB.TRAINING_DS t
+    WHERE ( t.employment IS MISSING ) 
+       OR ( t.employment eq '' );
+QUIT;
+
+TITLE1 'STEP 2: Count the total number of loan applicants';
+TITLE2 'who submitted their loan applications without SME_LOAN_ID_NO data';
+FOOTNOTE '----End----';
+
+PROC SQL;
+    SELECT COUNT(*) Label = 'Total number of loan applicants'
+    FROM JUN25LIB.TRAINING_DS t
+    WHERE ( t.SME_LOAN_ID_NO IS MISSING ) 
+       OR ( t.SME_LOAN_ID_NO eq '' );
+QUIT;
+
+TITLE1 'STEP 2.1: Count applicants from TRAINING with missing qualification';
+FOOTNOTE '----End----';
+PROC SQL;
+    SELECT COUNT(*) AS missing_qualification
+    FROM JUN25LIB.TRAINING_DS t
+    WHERE ( t.qualification IS MISSING ) 
+       OR ( t.qualification eq '' );
+QUIT;
+
+TITLE1 'STEP 3: Compute the mode value for family members and store results';
+FOOTNOTE '----End----';
+
+PROC SQL;
+    CREATE TABLE JUN25LIB.TRAINING_STATS_DS AS
+    SELECT t.family_members AS family_members, 
+           COUNT(*) AS counts
+    FROM JUN25LIB.TRAINING_DS t
+    WHERE ( t.family_members IS NOT MISSING ) 
+       OR ( t.family_members ne '' )
+    GROUP BY t.family_members;
+QUIT;
+
+TITLE1 'STEP 3.1 : Find mode value of qualification (TRAINING)';
+FOOTNOTE '----End----';
+PROC SQL;
+    CREATE TABLE JUN25LIB.TRAINING_STATS_DS AS
+    SELECT t.qualification, COUNT(*) AS counts
+    FROM JUN25LIB.TRAINING_DS t
+    WHERE ( t.qualification IS NOT MISSING ) 
+       OR ( t.qualification ne '' )
+    GROUP BY t.qualification;
+QUIT;
+
+/* STEP 4: Create a backup copy of the training dataset */
+PROC SQL;
+    CREATE TABLE JUN25LIB.TRAINING_BK_DS AS
+    SELECT *
+    FROM JUN25LIB.TRAINING_DS;
+QUIT;
+
+TITLE1 'STEP 5: Impute the missing values found ...';
+FOOTNOTE '----End----';
+
+PROC SQL;
+UPDATE JUN25LIB.TRAINING_DS
+SET family_members = ( SELECT to.family_members
+                       FROM JUN25LIB.TRAINING_STATS_DS to
+                       WHERE to.counts eq ( SELECT MAX(ti.counts)
+                                            FROM JUN25LIB.TRAINING_STATS_DS ti ) )
+WHERE ( family_members IS MISSING ) 
+   OR ( family_members eq '' );
+QUIT;
+
+TITLE1 'STEP 5.1: Impute missing qualification values (TRAINING)';
+FOOTNOTE '----End----';
+PROC SQL;
+    UPDATE JUN25LIB.TRAINING_DS
+    SET qualification = (
+        SELECT to.qualification
+        FROM JUN25LIB.TRAINING_STATS_DS to
+        WHERE to.counts = (
+            SELECT MAX(ti.counts)
+            FROM JUN25LIB.TRAINING_STATS_DS ti
+        )
+    )
+    WHERE qualification IS MISSING OR qualification eq '';
+QUIT;
+
+TITLE1 'STEP 6(AI): Display all applicants information';
+TITLE2 'who submitted their loan forms without employment details';
+FOOTNOTE '----End of Step 6----';
+
+PROC SQL;
+    SELECT *
+    FROM JUN25LIB.TRAINING_DS t
+    WHERE ( t.employment IS MISSING ) 
+       OR ( t.employment eq '' );
+QUIT;
+
+TITLE1 'STEP 6.1: List TRAINING applicants with missing qualification';
+FOOTNOTE '----End----';
+PROC SQL;
+    SELECT *
+    FROM JUN25LIB.TRAINING_DS t
+    WHERE ( t.qualification IS MISSING ) 
+       OR ( t.qualification eq '' );
+QUIT;
+
+
+TITLE1 'STEP 7(AI): Calculate the total number of applicants';
+TITLE2 'who left the employment field blank or missing';
+FOOTNOTE '----End of Step 7----';
+
+PROC SQL;
+    SELECT COUNT(*) AS total_missing_employment
+    FROM JUN25LIB.TRAINING_DS t
+    WHERE ( t.employment IS MISSING ) 
+       OR ( t.employment eq '' );
+QUIT;
+
+TITLE1 'STEP 7.1 : Count TRAINING applicants with missing qualification';
+FOOTNOTE '----End----';
+PROC SQL;
+    SELECT COUNT(*) AS total_missing_qualification
+    FROM JUN25LIB.TRAINING_DS t
+    WHERE ( t.qualification IS MISSING ) 
+       OR ( t.qualification eq '' );
+QUIT;
+
+
+/* ---------- EXTRA BLOCK FOR TESTING_DS (LOAN_LOCATION) ---------- */
+
+TITLE1 'STEP 1: Show applicants from TESTING with missing loan location';
+FOOTNOTE '----End----';
+PROC SQL;
+    SELECT *
+    FROM JUN25LIB.TESTING_DS t
+    WHERE ( t.loan_location IS MISSING ) 
+       OR ( t.loan_location eq '' );
+QUIT;
+
+TITLE1 'STEP 2: Count applicants from TESTING with missing loan location';
+FOOTNOTE '----End----';
+PROC SQL;
+    SELECT COUNT(*) AS missing_loan_location
+    FROM JUN25LIB.TESTING_DS t
+    WHERE ( t.loan_location IS MISSING ) 
+       OR ( t.loan_location eq '' );
+QUIT;
+
+TITLE1 'STEP 3: Find mode of loan location (TESTING)';
+FOOTNOTE '----End----';
+PROC SQL;
+    CREATE TABLE JUN25LIB.TESTING_STATS_DS AS
+    SELECT t.loan_location, COUNT(*) AS counts
+    FROM JUN25LIB.TESTING_DS t
+    WHERE ( t.loan_location IS NOT MISSING ) 
+       OR ( t.loan_location ne '' )
+    GROUP BY t.loan_location;
+QUIT;
+
+PROC SQL;
+    CREATE TABLE JUN25LIB.TESTING_BK_DS AS
+    SELECT * FROM JUN25LIB.TESTING_DS;
+QUIT;
+
+TITLE1 'STEP 5: Impute missing loan location values (TESTING)';
+FOOTNOTE '----End----';
+PROC SQL;
+    UPDATE JUN25LIB.TESTING_DS
+    SET loan_location = (
+        SELECT to.loan_location
+        FROM JUN25LIB.TESTING_STATS_DS to
+        WHERE to.counts = (
+            SELECT MAX(ti.counts)
+            FROM JUN25LIB.TESTING_STATS_DS ti
+        )
+    )
+    WHERE loan_location IS MISSING OR loan_location eq '';
+QUIT;
+
+TITLE1 'STEP 6: List TESTING applicants with missing loan location';
+FOOTNOTE '----End----';
+PROC SQL;
+    SELECT *
+    FROM JUN25LIB.TESTING_DS t
+    WHERE ( t.loan_location IS MISSING ) 
+       OR ( t.loan_location eq '' );
+QUIT;
+
+TITLE1 'STEP 7: Count TESTING applicants with missing loan location';
+FOOTNOTE '----End----';
+PROC SQL;
+    SELECT COUNT(*) AS total_missing_loan_location
+    FROM JUN25LIB.TESTING_DS t
+    WHERE ( t.loan_location IS MISSING ) 
+       OR ( t.loan_location eq '' );
+QUIT;
+
+/* STEP 1: Display records of applicants from TRAINING_DS 
+   who left the loan amount field empty or missing */
+
+PROC SQL;
+SELECT *
+FROM JUN25LIB.TRAINING_DS t
+WHERE ( ( t.loan_amount IS MISSING ) OR
+        ( t.loan_amount eq . ) );
+QUIT;
+
+/* STEP 2: Calculate the count of applicants 
+   who left the loan amount field blank or missing */
+
+PROC SQL;
+SELECT COUNT(*) Label = 'Total Applicants with Missing Loan Amount'
+FROM JUN25LIB.TRAINING_DS t
+WHERE ( ( t.loan_amount IS MISSING ) OR
+        ( t.loan_amount eq . ) );
+QUIT;
+
+/* STEP 3: Replace missing entries in the numeric variable loan_amount 
+   using the mean value for imputation */
+
+PROC STDIZE DATA = JUN25LIB.TRAINING_DS REPONLY
+    METHOD = MEAN OUT = JUN25LIB.TRAINING_DS;
+    VAR loan_amount;
+QUIT;
+
+/* STEP 4(AI): Retrieve full records of applicants 
+   whose loan amount field is missing or left blank */
+PROC SQL PRINT;
+    SELECT COUNT(*) AS Number_of_Loan_Applicants
+    FROM JUN25LIB.TRAINING_DS t
+    WHERE ( t.loan_amount IS MISSING ) 
+       OR ( t.loan_amount eq . );
+QUIT;
+
+
+/* STEP 5(AI): Calculate how many applicants 
+   submitted loan forms with the loan amount left blank or missing */
+PROC SQL;
+SELECT COUNT(*) Label = 'Number of Loan Applicants'
+FROM JUN25LIB.TRAINING_DS t
+WHERE ( ( t.loan_amount IS MISSING ) OR
+        ( t.loan_amount eq . ) );
+QUIT;
+
+/* Creation of model using Logistic regression algorithm */
+PROC LOGISTIC DATA = JUN25LIB.TRAINING_DS 
+              OUTMODEL = JUN25LIB.TRAINING_DS_LR_MODEL;
+CLASS
+    gender
+    marital_status
+    family_members
+    qualification
+    employment
+    loan_history
+    loan_location
+;
+MODEL loan_approval_status =
+    gender
+    marital_status
+    family_members
+    qualification
+    employment
+    loan_history
+    loan_location
+    candidate_income
+    guarantee_income
+    loan_amount
+    loan_duration
+;
+
+/* Save predicted results into a new dataset */
+OUTPUT OUT = JUN25LIB.TRAINING_OUT_DS P = PRED_PROB;
+
+/*
+PRED_PROB = variable storing predicted probability values
+OUTPUT dataset = saves all model predictions
+
+Model selection is evaluated by comparing AIC and SC values 
+(lower AIC relative to SC indicates a better fit).
+
+If Pr > ChiSq ≤ 0.05 → variable is statistically significant 
+and meaningfully contributes to predicting loan_approval_status
+*/
+RUN;
+
+
+/****************************************************
+ Apply the logistic regression model to the test data 
+ and generate predictions for loan approval status
+****************************************************/
+
+PROC LOGISTIC INMODEL = JUN25LIB.TRAINING_DS_LR_MODEL; /* Reference to the trained model */
+    SCORE DATA = JUN25LIB.TESTING_DS                 /* Test dataset to apply the model */
+          OUT  = JUN25LIB.TESTING_PREDICTIONS_TPO63509_DS;    /* Save predicted results into this dataset */
+QUIT;
+
+
+TITLE 'View the predicted loan approval outcomes';
+FOOTNOTE '----Completed----';
+
+/* Show all records from the dataset containing prediction results */
+PROC SQL;
+    SELECT *
+    FROM JUN25LIB.TESTING_PREDICTIONS_TPO63509_DS;
+QUIT;
+
+
+
+/****************************************************
+Apply the LR model and score the testing data
+****************************************************/
+proc logistic inmodel=JUN25LIB.TRAINING_DS_LR_MODEL;
+    score data=JUN25LIB.TESTING_DS
+          out =JUN25LIB.TESTING_PREDICTIONS_TPO63509_DS;
+quit;
+
+/* Sort for BY-processing */
+proc sort data=JUN25LIB.TESTING_PREDICTIONS_TPO63509_DS;
+    by SME_LOAN_ID_NO;
+run;
+
+options nodate;
+title1 'Predicted Loan Approval Status Report';
+title2 'APU, DSBA';
+footnote '----End of Report----';
+
+/* === Show in Results window === */
+proc report data=JUN25LIB.TESTING_PREDICTIONS_TPO63509_DS nowindows
+            style(report)=[rules=all frame=box]   /* draw grid like lecturer */
+            style(header)=[font_weight=bold]
+            style(column)=[cellpadding=3];
+    by SME_LOAN_ID_NO;
+
+    column
+        SME_LOAN_ID_NO
+        GENDER MARITAL_STATUS FAMILY_MEMBERS QUALIFICATION EMPLOYMENT
+        CANDIDATE_INCOME GUARANTEE_INCOME LOAN_AMOUNT LOAN_DURATION
+        LOAN_HISTORY LOAN_LOCATION LOAN_APPROVAL_STATUS
+        F_LOAN_APPROVAL_STATUS I_LOAN_APPROVAL_STATUS
+        P_N P_Y
+    ;
+
+    define SME_LOAN_ID_NO         / order   'Loan ID';
+    define GENDER                 / display 'Gender';
+    define MARITAL_STATUS         / display 'Marital Status';
+    define FAMILY_MEMBERS         / display 'Family Members';
+    define QUALIFICATION          / display 'Qualification';
+    define EMPLOYMENT             / display 'Employment';
+    define CANDIDATE_INCOME       / display 'Applicant Income';
+    define GUARANTEE_INCOME       / display "Guarantor's Income";
+    define LOAN_AMOUNT            / display 'Loan Amount';
+    define LOAN_DURATION          / display 'Loan Duration';
+    define LOAN_HISTORY           / display 'Loan History';
+    define LOAN_LOCATION          / display 'Loan Location';
+    define LOAN_APPROVAL_STATUS   / display 'Actual Approval Status';
+    define F_LOAN_APPROVAL_STATUS / display 'From (Actual)';
+    define I_LOAN_APPROVAL_STATUS / display 'Into (Predicted)';
+    define P_N                    / display 'Predicted Probability: N' format=8.6;
+    define P_Y                    / display 'Predicted Probability: Y' format=8.6;
+run;
+
+/* === Also write the very same table to PDF === */
+ods pdf file="/home/u61733822/DAP_FT_JUN_2025_TP063509/LAS_REPORT_TP063509.pdf"
+        style=Journal startpage=yes;
+
+proc report data=JUN25LIB.TESTING_PREDICTIONS_TPO63509_DS nowindows
+            style(report)=[rules=all frame=box]
+            style(header)=[font_weight=bold]
+            style(column)=[cellpadding=3];
+    by SME_LOAN_ID_NO;
+
+    column
+        SME_LOAN_ID_NO
+        GENDER MARITAL_STATUS FAMILY_MEMBERS QUALIFICATION EMPLOYMENT
+        CANDIDATE_INCOME GUARANTEE_INCOME LOAN_AMOUNT LOAN_DURATION
+        LOAN_HISTORY LOAN_LOCATION LOAN_APPROVAL_STATUS
+        F_LOAN_APPROVAL_STATUS I_LOAN_APPROVAL_STATUS
+        P_N P_Y
+    ;
+
+    define SME_LOAN_ID_NO         / order   'Loan ID';
+    define GENDER                 / display 'Gender';
+    define MARITAL_STATUS         / display 'Marital Status';
+    define FAMILY_MEMBERS         / display 'Family Members';
+    define QUALIFICATION          / display 'Qualification';
+    define EMPLOYMENT             / display 'Employment';
+    define CANDIDATE_INCOME       / display 'Applicant Income';
+    define GUARANTEE_INCOME       / display "Guarantor's Income";
+    define LOAN_AMOUNT            / display 'Loan Amount';
+    define LOAN_DURATION          / display 'Loan Duration';
+    define LOAN_HISTORY           / display 'Loan History';
+    define LOAN_LOCATION          / display 'Loan Location';
+    define LOAN_APPROVAL_STATUS   / display 'Actual Approval Status';
+    define F_LOAN_APPROVAL_STATUS / display 'From (Actual)';
+    define I_LOAN_APPROVAL_STATUS / display 'Into (Predicted)';
+    define P_N                    / display 'Predicted Probability: N' format=8.6;
+    define P_Y                    / display 'Predicted Probability: Y' format=8.6;
+run;
+
+ods pdf close;
+
+
+
+/**** Report Generation Begins Here
+      Generating a Complex Report Using LET (user defined variable),
+      SAS Macro, and IF/ELSE conditions ****/
+
+options mcompilenote=all;
+
+%macro MACRO_RPT_3(ploan_location);
+
+    /* normalize the location text for comparisons/printing */
+    %let _LOC = %upcase(&ploan_location);
+
+    %if &_LOC = CITY %then %do;
+
+        /* use an output name <= 32 chars */
+        %let _OUTTAB = TEST_LAS_PRED_TP063509_CITY;
+
+        /* drop old table if it exists */
+        %if %sysfunc(exist(JUN25LIB.&_OUTTAB)) %then %do;
+            proc datasets lib=JUN25LIB nolist;
+                delete &_OUTTAB;
+            quit;
+        %end;
+
+        /* build the CITY-only table from your predictions dataset */
+        proc sql;
+            create table JUN25LIB.&_OUTTAB as
+            select
+                l.SME_LOAN_ID_NO as Loan_Id,
+                case
+                    when upcase(l.GENDER) = 'MALE'   then 'M'
+                    when upcase(l.GENDER) = 'FEMALE' then 'F'
+                    else 'N/A'
+                end as Gender_short_name,
+                case
+                    when upcase(l.GENDER) = 'MALE'   and l.LOAN_HISTORY = 1 then
+                        'He is a good applicant. For he has settled his past loan(s) on time.'
+                    when upcase(l.GENDER) = 'MALE'   and l.LOAN_HISTORY = 0 then
+                        'He is a not good applicant. For he has not settled his past loan(s) on time.'
+                    when upcase(l.GENDER) = 'FEMALE' and l.LOAN_HISTORY = 1 then
+                        'She is a good applicant. For she has settled her past loan(s) on time.'
+                    when upcase(l.GENDER) = 'FEMALE' and l.LOAN_HISTORY = 0 then
+                        'She is a not good applicant. For she has not settled her past loan(s) on time.'
+                    else 'N/A'
+                end as Remarks
+            from JUN25LIB.TESTING_PREDICTIONS_TPO63509_DS as l
+            where upcase(l.LOAN_LOCATION) = "&_LOC";
+        quit;
+
+        title1 "Complex report: &sysdate9";
+        title2 "Details of the Loan Applicants connected - &_LOC";
+
+        proc print data=JUN25LIB.&_OUTTAB;
+            var Loan_Id Gender_short_name Remarks;
+        run;
+
+    %end;  /* end CITY */
+
+%mend MACRO_RPT_3;
+
+/* Call the macro for CITY */
+%MACRO_RPT_3(CITY);
+
+
+/****************************************************
+ Clustered Bar Chart
+ Showing family size grouped by loan location
+****************************************************/
+
+TITLE 'Family size distribution across loan locations';
+
+PROC SGPLOT DATA = JUN25LIB.TESTING_PREDICTIONS_TPO63509_DS;
+    VBAR FAMILY_MEMBERS / GROUP = LOAN_LOCATION GROUPDISPLAY = CLUSTER;
+    LABEL FAMILY_MEMBERS = 'Family Size';
+RUN;
+
+/****************************************************
+ Pie Chart Visualization
+ A pie chart displays proportions of categories
+ as slices of a circular graph
+****************************************************/
+
+TITLE 'Predicted Distribution of Loan Decisions';
+
+PROC GCHART DATA = JUN25LIB.TESTING_PREDICTIONS_TPO63509_DS;
+    PIE3D I_LOAN_APPROVAL_STATUS;
+RUN;
+QUIT;
+
+
